@@ -41,6 +41,11 @@ If you like this project and find it useful, please consider giving it a star on
 - [package]: Bump `jsdom` to v.31.2.0.
 - [package]: Bump `oxfmt` to v.0.82.0.
 - [package]: Bump `oxlint` to v.1.97.0.
+- [package]: Bump frontend `@mui/icons-material` to v.9.6.0.
+- [package]: Bump frontend `@mui/material` to v.9.6.0.
+- [package]: Bump frontend `@types/react` to v.19.3.3.
+- [package]: Bump frontend `@vitejs/plugin-react` to v.6.3.1.
+- [package]: Bump frontend `vite` to v.8.4.2.
 - [agents]: Update `.agents/README.md` to v.1.0.8.
 - [agents]: Update `.agents/rules/chip-tests.instructions.md`, `.claude/rules/chip-tests/chip-tests.instructions.md` and `.github/instructions/chip-tests/chip-tests.instructions.md` to v.1.0.2.
 - [vscode]: Update `.vscode/settings.json` to v.1.0.22.
@@ -52,6 +57,14 @@ If you like this project and find it useful, please consider giving it a star on
 - [agents]: Add `.agents/skills/chip-tool/scripts/preflight.mjs`.
 - [workflows]: Add `.github/workflows/badges.yml`.
 - [scripts]: Add `scripts/badges.mjs` v.1.0.1.
+
+### Fixed
+
+- [security]: Resolve the Dependabot vulnerabilities below: the affected transitive development dependencies are no longer part of the dependency tree.
+  - `cross-spawn` (high): Command injection on Windows when the command is not a plain program name or path ([CVE-2026-137197](https://github.com/advisories/GHSA-w3gc-668g-rf8f), fixed in v.7.1.1, [alert #30](https://github.com/Luligu/matterbridge-mqtt/security/dependabot/30)).
+  - `glob` (medium): Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces ([CVE-2026-144291](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g), fixed in v.14.0.6, [alert #29](https://github.com/Luligu/matterbridge-mqtt/security/dependabot/29)).
+  - `minimatch` (medium): `minimatch.escape()` output matches more or less than the literal input ([CVE-2026-140006](https://github.com/advisories/GHSA-c859-jr93-m5j4), fixed in v.11.0.8, [alert #28](https://github.com/Luligu/matterbridge-mqtt/security/dependabot/28)).
+  - `brace-expansion` (medium): Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service ([CVE-2026-102277](https://github.com/advisories/GHSA-q2hr-2g5m-vwhr), fixed in v.1.1.21 and v.2.1.7, [alerts #23](https://github.com/Luligu/matterbridge-mqtt/security/dependabot/23) and [#22](https://github.com/Luligu/matterbridge-mqtt/security/dependabot/22)).
 
 <a href="https://www.buymeacoffee.com/luligugithub"><img src="https://matterbridge.io/assets/bmc-button.svg" alt="Buy me a coffee" width="80"></a>
 
