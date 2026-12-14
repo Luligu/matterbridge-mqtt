@@ -38,7 +38,7 @@ If you like this project and find it useful, please consider giving it a star on
 
 - [package]: Bump `mqtt` to v.5.17.0.
 - [package]: Bump `@types/node` to v.26.6.12.
-- [package]: Bump `jsdom` to v.31.2.0.
+- [package]: Bump `jsdom` to v.31.3.0.
 - [package]: Bump `oxfmt` to v.0.82.0.
 - [package]: Bump `oxlint` to v.1.97.0.
 - [package]: Bump frontend `@mui/icons-material` to v.9.6.0.
@@ -57,6 +57,8 @@ If you like this project and find it useful, please consider giving it a star on
 - [agents]: Add `.agents/skills/chip-tool/scripts/preflight.mjs`.
 - [workflows]: Add `.github/workflows/badges.yml`.
 - [scripts]: Add `scripts/badges.mjs` v.1.0.1.
+- [codex]: Update `.codex/config.toml` to v.1.0.9.
+- [styleguide]: Update `STYLEGUIDE.md` to v.1.2.0.
 
 ### Fixed
 
