@@ -13,7 +13,6 @@
 [![TypeScript Native](https://img.shields.io/badge/TypeScript_Native-3178C6?logo=typescript&logoColor=white)](https://github.com/microsoft/typescript-go)
 [![ESM](https://img.shields.io/badge/ESM-Node.js-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![matterbridge.io](https://img.shields.io/badge/matterbridge.io-online-brightgreen)](https://matterbridge.io)
-![under development](https://img.shields.io/badge/status-under%20development-orange)
 
 [![powered by](https://img.shields.io/badge/powered%20by-matterbridge-blue)](https://www.npmjs.com/package/matterbridge)
 [![powered by](https://img.shields.io/badge/powered%20by-matter--history-blue)](https://www.npmjs.com/package/matter-history)
@@ -31,6 +30,44 @@ If you like this project and find it useful, please consider giving it a star on
 <a href="https://www.buymeacoffee.com/luligugithub"><img src="https://matterbridge.io/assets/bmc-button.svg" alt="Buy me a coffee" width="120"></a>
 
 ---
+
+## [1.0.2] - 2026-12-14
+
+### Changed
+
+- [package]: Bump `mqtt` to v.5.17.0.
+- [package]: Bump `@types/node` to v.26.6.12.
+- [package]: Bump `jsdom` to v.31.3.0.
+- [package]: Bump `oxfmt` to v.0.82.0.
+- [package]: Bump `oxlint` to v.1.97.0.
+- [package]: Bump frontend `@mui/icons-material` to v.9.6.0.
+- [package]: Bump frontend `@mui/material` to v.9.6.0.
+- [package]: Bump frontend `@types/react` to v.19.3.3.
+- [package]: Bump frontend `@vitejs/plugin-react` to v.6.3.1.
+- [package]: Bump frontend `vite` to v.8.4.2.
+- [agents]: Update `.agents/README.md` to v.1.0.8.
+- [agents]: Update `.agents/rules/chip-tests.instructions.md`, `.claude/rules/chip-tests/chip-tests.instructions.md` and `.github/instructions/chip-tests/chip-tests.instructions.md` to v.1.0.2.
+- [vscode]: Update `.vscode/settings.json` to v.1.0.22.
+- [agents]: Update `AGENTS.md` to v.1.0.16.
+- [config]: Update `SHARED-AGENTS.md` to v.1.0.2.
+- [scripts]: Update `scripts/downloads.mjs` to v.2.3.0.
+- [config]: Update `src/mqtt.ts`.
+- [agents]: Add `.agents/skills/chip-tool/SKILL.md`, `.claude/skills/chip-tool/SKILL.md` and `.github/skills/chip-tool/SKILL.md` v.1.0.0.
+- [agents]: Add `.agents/skills/chip-tool/scripts/preflight.mjs`.
+- [workflows]: Add `.github/workflows/badges.yml`.
+- [scripts]: Add `scripts/badges.mjs` v.1.0.1.
+- [codex]: Update `.codex/config.toml` to v.1.0.9.
+- [styleguide]: Update `STYLEGUIDE.md` to v.1.2.0.
+
+### Fixed
+
+- [security]: Resolve the Dependabot vulnerabilities below: the affected transitive development dependencies are no longer part of the dependency tree.
+  - `cross-spawn` (high): Command injection on Windows when the command is not a plain program name or path ([CVE-2026-137197](https://github.com/advisories/GHSA-w3gc-668g-rf8f), fixed in v.7.1.1, [alert #30](https://github.com/Luligu/matterbridge-mqtt/security/dependabot/30)).
+  - `glob` (medium): Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces ([CVE-2026-144291](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g), fixed in v.14.0.6, [alert #29](https://github.com/Luligu/matterbridge-mqtt/security/dependabot/29)).
+  - `minimatch` (medium): `minimatch.escape()` output matches more or less than the literal input ([CVE-2026-140006](https://github.com/advisories/GHSA-c859-jr93-m5j4), fixed in v.11.0.8, [alert #28](https://github.com/Luligu/matterbridge-mqtt/security/dependabot/28)).
+  - `brace-expansion` (medium): Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service ([CVE-2026-102277](https://github.com/advisories/GHSA-q2hr-2g5m-vwhr), fixed in v.1.1.21 and v.2.1.7, [alerts #23](https://github.com/Luligu/matterbridge-mqtt/security/dependabot/23) and [#22](https://github.com/Luligu/matterbridge-mqtt/security/dependabot/22)).
+
+<a href="https://www.buymeacoffee.com/luligugithub"><img src="https://matterbridge.io/assets/bmc-button.svg" alt="Buy me a coffee" width="80"></a>
 
 ## [1.0.1] - 2026-11-28
 

@@ -73,6 +73,7 @@ export interface MqttService {
  *
  * Emitted events: `connect`, `close`, `reconnect`, `error`, `message`, `subscribed`, `published`.
  */
+// oxlint-disable-next-line typescript/no-unsafe-declaration-merging -- intentional declaration merge for typed EventEmitter overloads
 export class MqttService extends EventEmitter {
   private readonly config: MqttPlatformConfig;
   private readonly log = new AnsiLogger({
