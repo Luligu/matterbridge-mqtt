@@ -33,6 +33,16 @@ If you like this project and find it useful, please consider giving it a star on
 
 ## [1.0.3] - Dev branch
 
+### Changed
+
+- [package]: Bump frontend `@types/react` to v.19.3.4.
+- [package]: Bump frontend `@vitejs/plugin-react` to v.6.4.0.
+- [package]: Bump frontend `vite` to v.8.4.5.
+
+### Fixed
+
+- [subscribe]: Prevent duplicate `write/root` messages after repeated subscriptions ([#19](https://github.com/Luligu/matterbridge-mqtt/issues/19)).
+
 <a href="https://www.buymeacoffee.com/luligugithub"><img src="https://matterbridge.io/assets/bmc-button.svg" alt="Buy me a coffee" width="80"></a>
 
 ## [1.0.2] - 2026-12-14

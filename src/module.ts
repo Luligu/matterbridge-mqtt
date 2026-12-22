@@ -3,7 +3,7 @@
  * @description This file contains the MqttPlatform plugin entry point, platform configuration interface, and the MqttPlatform class.
  * @author Luca Liguori
  * @created 2025-11-13
- * @version 1.0.1
+ * @version 1.0.3
  * @license Apache-2.0
  *
  * Copyright 2025, 2026, 2027 Luca Liguori.
@@ -27,6 +27,7 @@ import {
   getBehaviourTypeFromClusterServerId,
   getSupportedCluster,
   getSupportedDeviceType,
+  lowercaseFirstLetter,
   MatterbridgeDynamicPlatform,
   MatterbridgeEndpoint,
   type PlatformConfig,
@@ -121,6 +122,8 @@ export class MqttPlatform extends MatterbridgeDynamicPlatform {
   state: Map<string, string> = new Map();
   /** Maintains the subscribe state of each device: key = topic, value = payload */
   subscribe: Map<string, string> = new Map();
+  /** Tracks registered attribute listeners for the lifetime of each endpoint. */
+  private readonly subscribedAttributes = new WeakMap<MatterbridgeEndpoint, Set<string>>();
   /** Maximum number of retained incoming MQTT messages exposed to the frontend feed. */
   static readonly MAX_MESSAGES = 100;
   /** Ring buffer of the most recent incoming MQTT messages for the frontend feed. */
@@ -360,7 +363,6 @@ export class MqttPlatform extends MatterbridgeDynamicPlatform {
         /* v8 ignore else -- deferred until onConfigure when the platform is not configured yet. */
         if (this.isConfigured) fireAndForget(this.updateHandler(topic, payload), this.log, `Failed to handle state update for device ${deviceId} on endpoint ${endpointName}`);
       } else if (subTopic === 'subscribe') {
-        // TODO: add a weak map of deviceId+endpointName to subscribed clusters/attributes so we can validate the subscribe
         this.log.info(
           `Received ${info.bgMagenta.black.bold` subscribe `} message for device ${info.bgCyan.black.bold` ${deviceId} `} endpoint ${info.bgGreen.black.bold` ${endpointName} `}`,
         );
@@ -547,8 +549,7 @@ export class MqttPlatform extends MatterbridgeDynamicPlatform {
   }
 
   /**
-   * Handles an MQTT message with subTopic `subscribe` by subscribing to the specified clusters and attributes on the corresponding device,
-   * and publishing any updates to those attributes back to MQTT.
+   * Subscribes once per endpoint, cluster and attribute and publishes changes back to MQTT.
    *
    * @param {string} topic - The MQTT topic on which the message was received. Expected format: `<baseTopic>/<deviceId>/subscribe/<endpointName>`.
    * @param {string} payload - The raw JSON string payload of the message, expected to be a map of cluster names to arrays of attribute names to subscribe to.
@@ -570,6 +571,11 @@ export class MqttPlatform extends MatterbridgeDynamicPlatform {
     /* v8 ignore else -- defensive only cause we expect the endpointName to be 'root' for now since we don't support composed device types yet, but this leaves room for future expansion. */
     if (endpointName === 'root') {
       const message = JSON.parse(payload);
+      let subscriptions = this.subscribedAttributes.get(device);
+      if (!subscriptions) {
+        subscriptions = new Set<string>();
+        this.subscribedAttributes.set(device, subscriptions);
+      }
       for (const clusterName of Object.keys(message)) {
         if (!device.hasClusterServer(clusterName)) {
           this.log.warn(
@@ -591,6 +597,8 @@ export class MqttPlatform extends MatterbridgeDynamicPlatform {
             );
             continue;
           }
+          const key = `${lowercaseFirstLetter(clusterName)}:${lowercaseFirstLetter(attributeName)}`;
+          if (subscriptions.has(key)) continue;
           device.subscribeAttribute(clusterName, attributeName, (value) => {
             this.log.debug(`Received update for subscribed attribute '${clusterName}:${attributeName}' on device '${deviceId}': ${debugStringify(value)}`);
             const subscribeTopic = `${this.config.topic}/${deviceId}/write/${endpointName}`;
@@ -601,6 +609,7 @@ export class MqttPlatform extends MatterbridgeDynamicPlatform {
               `Failed to publish MQTT message for subscribed attribute update on '${subscribeTopic}' with payload ${payload}`,
             );
           });
+          subscriptions.add(key);
         }
       }
     }
