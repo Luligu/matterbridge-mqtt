@@ -31,6 +31,29 @@ If you like this project and find it useful, please consider giving it a star on
 
 ---
 
+## [1.0.3] - 2026-12-22
+
+### Changed
+
+- [package]: Bump frontend `@types/react` to v.19.3.4.
+- [package]: Bump frontend `@vitejs/plugin-react` to v.6.4.0.
+- [package]: Bump frontend `vite` to v.8.4.5.
+- [package]: Bump `mqtt` to v.5.18.1.
+- [package]: Bump `oxfmt` to v.0.84.0.
+- [package]: Bump `oxlint` to v.1.99.0.
+- [package]: Bump `oxlint-tsgolint` to v.7.1.2000.
+- [package]: Bump `typescript` to v.7.1.2.
+- [agents]: Update `.agents/rules/testing.instructions.md`, `.claude/rules/testing/testing.instructions.md` and `.github/instructions/testing/testing.instructions.md` to v.1.0.9.
+- [agents]: Update `.claude/settings.json` to v.1.0.13.
+- [codex]: Update `.codex/config.toml` to v.1.0.10.
+- [vscode]: Update `.vscode/settings.json` to v.1.0.23.
+
+### Fixed
+
+- [subscribe]: Prevent duplicate `write/root` messages after repeated subscriptions ([#19](https://github.com/Luligu/matterbridge-mqtt/issues/19)).
+
+<a href="https://www.buymeacoffee.com/luligugithub"><img src="https://matterbridge.io/assets/bmc-button.svg" alt="Buy me a coffee" width="80"></a>
+
 ## [1.0.2] - 2026-12-14
 
 ### Changed

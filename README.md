@@ -123,9 +123,11 @@ publish('matterbridge/deviceid/state/root', JSON.stringify(state), { retain: tru
 
 Publish here only the attribute changes that the device wants to receive from the controller.
 
+You can resend the subscription after reconnecting. Repeated subscriptions produce a single `write/root` message per attribute change.
+
 ```typescript
 const subscribe = { OnOff: ['onOff'], LevelControl: ['currentLevel'] };
-publish('matterbridge/deviceid/state/root', JSON.stringify(subscribe), { retain: true, qos: 2 });
+publish('matterbridge/deviceid/subscribe/root', JSON.stringify(subscribe), { retain: true, qos: 2 });
 ```
 
 ## Subscribe

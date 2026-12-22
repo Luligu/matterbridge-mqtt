@@ -15,7 +15,7 @@ const MATTER_PORT = 6000;
 
 import { readFileSync } from 'node:fs';
 
-import { bridgedNode, MatterbridgeEndpoint, type PlatformMatterbridge } from 'matterbridge';
+import { bridgedNode, MatterbridgeEndpoint, onOffLight, type PlatformMatterbridge } from 'matterbridge';
 import { LogLevel } from 'matterbridge/logger';
 import {
   addMatterbridge,
@@ -205,6 +205,41 @@ describe('MqttPlatform', () => {
     expect(loggerDebugSpy).toHaveBeenCalledWith('Setting states...');
     expect(loggerDebugSpy).toHaveBeenCalledWith('Setting subscribes...');
     expect(loggerInfoSpy).toHaveBeenCalledWith(`Platform ${config.name} configured successfully`);
+  });
+
+  it('should publish once per change when subscriptions are replayed or the endpoint is recreated', async () => {
+    const topic = `${config.topic}/replay/subscribe/root`;
+    const payload = JSON.stringify({ OnOff: ['onOff'] });
+    const wasConfigured = platform.isConfigured;
+    platform.isConfigured = true;
+    try {
+      // Reuse the MQTT device ID with a fresh endpoint on the second pass.
+      for (let pass = 0; pass < 2; pass++) {
+        const device = new MatterbridgeEndpoint([onOffLight, bridgedNode], { id: 'replay' });
+        device.createDefaultBridgedDeviceBasicInformationClusterServer('Replay', 'replay');
+        device.addRequiredClusters();
+        await platform.registerDevice(device);
+        await device.setAttribute('OnOff', 'onOff', false);
+        mqttPublishSpy.mockClear();
+
+        handleMqttMessage(platform, topic, payload);
+        for (let i = 0; i < 10; i++) handleMqttMessage(platform, topic, payload, true);
+        await platform.updateHandler(`${config.topic}/replay/state/root`, JSON.stringify({ OnOff: { onOff: true } }));
+        expect(mqttPublishSpy).toHaveBeenCalledExactlyOnceWith(`${config.topic}/replay/write/root`, JSON.stringify({ OnOff: { onOff: true } }), { retain: false });
+
+        mqttPublishSpy.mockClear();
+        handleMqttMessage(platform, topic, JSON.stringify({ onOff: ['OnOff', 'onOff'] }));
+        await device.setAttribute('OnOff', 'onOff', false);
+        expect(mqttPublishSpy).toHaveBeenCalledExactlyOnceWith(`${config.topic}/replay/write/root`, JSON.stringify({ OnOff: { onOff: false } }), { retain: false });
+        await platform.unregisterDevice(device);
+      }
+    } finally {
+      const device = platform.getDeviceById('replay');
+      if (device) await platform.unregisterDevice(device);
+      platform.isConfigured = wasConfigured;
+      platform.subscribe.delete(topic);
+      platform.deviceData.delete('replay');
+    }
   });
 
   it('should update every device logger when the logger level changes', async () => {
